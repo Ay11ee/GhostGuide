@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>GhostGuide 导出测试</title>
+<style>body{margin:5% 15%;font:20px system-ui}label{display:block;margin:24px}input{width:24px;height:24px;vertical-align:middle;margin-right:16px}fieldset{padding:24px;margin:15px}button{font:inherit}</style>
+<h1>报表导出预览</h1>
+<fieldset><legend>范围</legend>
+<label><input type=checkbox id=all>包含明细</label>
+<div id=rows hidden><label><input type=checkbox>保留表头</label><label><input type=checkbox>保留表尾</label></div>
+<label><input type=checkbox>隐藏空行</label></fieldset>
+<fieldset><legend>版式</legend>
+<label><input type=checkbox>显示页码</label>
+<label><input type=checkbox>显示日期</label>
+<label><input type=checkbox disabled>发送邮件</label>
+</fieldset>
+<button onclick="document.querySelector('h2').hidden=false">生成预览</button><h2 hidden>预览已生成</h2>
+<script>document.querySelector('#all').onchange=e=>document.querySelector('#rows').hidden=!e.target.checked</script>

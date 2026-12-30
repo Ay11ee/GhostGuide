@@ -1,0 +1,4 @@
+interface:
+  display_name: "GhostGuide"
+  short_description: "看 Windows 当前界面，从你所在的位置开始，一次指引一个动作"
+  default_prompt: "用 $ghostguide 看一下我当前的窗口，告诉我下一步点哪里、为什么，能定位时圈出来。让我自己操作，等界面变化再继续。"
