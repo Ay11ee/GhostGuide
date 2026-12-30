@@ -1,14 +1,28 @@
 # GhostGuide
 
-**让 AI 指给你看，自己动手学会。** &nbsp; [English](README.en.md) · [MIT](LICENSE) · Windows x64 · 0.1.10 Beta
+**[下载 Windows 精简版 Skill（ZIP，约 30 KB）](https://github.com/Ay11ee/GhostGuide/releases/download/v0.1.10-beta/GhostGuide-Skill-0.1.10.zip)** · [安装步骤](#安装到-codex) · [English](README.en.md)
 
-忘了 Word 里怎么设置首页页眉？已经打开了一个弹窗，却不知道下一步该点哪里？告诉 Agent 你的目标。它从当前界面开始，一次解释一个动作和原因。能可靠定位时，GhostGuide 会在目标周围画绿框，等你操作后再检查结果。
+Windows x64 · 0.1.10 Beta · [MIT](LICENSE)
+
+**第一次用一个网站？留在当前页面，跟着提示一步步学。**
+
+比如想在购物网站上按发货地筛选商品。你刚看完攻略，切回商品列表，却发现筛选按钮和截图里的位置对不上。GhostGuide 根据你眼前的网页给出提示，省去在攻略和操作页面之间来回切换的麻烦。
+
+告诉 AI 助手你的目标，哪怕已经操作到一半也可以。它会解释下一步点哪里、为什么。能准确定位时，GhostGuide 会用绿框标出目标。你亲手操作，助手再根据页面变化继续引导。Word、Excel 等 Windows 应用也可以这样学。
 
 ![勾选列标题后，两个同名的预览按钮互换位置，绿框跟着目标移到右侧](docs/demo.gif)
 
 上图来自项目自带的测试窗口，按实际运行状态合成，光标和英文说明为后加标注。演示刻意交换了两个同名按钮。点击右侧目标后，程序核验了“已生成带列标题的预览”。
 
-## 先试一次
+## 安装到 Codex
+
+需要 Windows x64、Python 3.10+ 和 .NET Framework 4.8。解压顶部的精简包，把整个 `ghostguide` 文件夹复制到 `%USERPROFILE%\.codex\skills\`。已有同名目录时先备份。确认 `%USERPROFILE%\.codex\skills\ghostguide\SKILL.md` 存在，然后开启新会话，打开想学的网站，试试这样说。
+
+> 用 $ghostguide 教我在这个购物网站上筛选从浙江发货的商品。我已经打开了商品列表，请从这里开始。一次只告诉我一步，解释原因，等我自己点。
+
+让目标窗口保持在前台。按 Esc 可停止当前引导，应用本身也可能响应 Esc。一个会话同时只等待一步。宿主需要能运行本地程序，视觉分析还需要宿主提供只读画面。缺少画面时可依据控件信息或你的描述继续。
+
+## 可选演示（需要完整源码）
 
 需要 Windows 10 1703 或更高版本、x64、Python 3.10+ 和 .NET Framework 4.8（含 C# 编译器）。在普通权限的交互式桌面运行。首次启动会将随附源码编译到 `%LOCALAPPDATA%\GhostGuide`。
 
@@ -23,14 +37,6 @@ python -X utf8 tests/demo.py
 3. 点击绿框现在指向的“预览”，在终端查看两步核验结果。
 
 演示使用固定文案，无需模型或 API 密钥。日常使用时，由宿主 Agent 根据实时界面决定下一步，无需预录流程。
-
-## 安装到 Codex
-
-将仓库里的 `ghostguide` 目录复制到 `%USERPROFILE%\.codex\skills\ghostguide`，确保里面直接包含 `SKILL.md`。已有同名目录时先备份。开启新会话，打开 Windows 计算器，切换到标准模式并清零，然后试试这样说。
-
-> 用 $ghostguide 教我用计算器求 9 的平方根。一次只告诉我一步，说明为什么，等我自己点。
-
-让目标窗口保持在前台。按 Esc 可停止当前引导，应用本身也可能响应 Esc。一个会话同时只等待一步。宿主需要能运行本地程序，视觉分析还需要宿主提供只读画面。缺少画面时可依据控件信息或你的描述继续。
 
 ## 怎么判断这一步完成了
 
